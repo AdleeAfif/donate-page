@@ -127,7 +127,16 @@
       </div>
 
       <figure class="qr">
-        <img src="assets/duitnow-qr.png" width="446" height="498" alt="DuitNow QR code for Adlee Afif">
+        <div class="qr__frame">
+          <img src="assets/duitnow-qr.png" width="446" height="498" alt="DuitNow QR code for Adlee Afif" tabindex="-1">
+          <button class="btn qr__show" type="button">Show QR</button>
+        </div>
+        <script>
+          document.querySelector('.qr__show').addEventListener('click', ({ currentTarget }) => {
+            currentTarget.hidden = true;
+            currentTarget.previousElementSibling.focus({ preventScroll: true });
+          });
+        </script>
         <figcaption>
           <h3>DuitNow QR</h3>
           <p>For Malaysian banks and e-wallets. On your phone, save it and open it from your bank app.</p>
