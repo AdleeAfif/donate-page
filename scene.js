@@ -1,8 +1,7 @@
-// The still in index.html is the last frame of this story. Without GSAP or with
+// The still in index.html is the finished stack, just before the loop resets. Without GSAP or with
 // reduced motion, nothing here runs and visitors see that frame.
 
 const scene = document.querySelector('.scene');
-const toggle = scene.querySelector('.scene__toggle');
 const GROUND = 450;
 
 // Joint angles in degrees. 0 hangs straight down, negative swings right.
@@ -41,7 +40,7 @@ function tell() {
   const at = (name) => parseFloat(css.getPropertyValue(name));
   const [youX, meX, stackX, stackScale] = ['--you-x', '--me-x', '--stack-x', '--stack-scale'].map(at);
 
-  const tl = gsap.timeline({ paused: true, defaults: { duration: 0.4, ease: 'power2.out' } });
+  const tl = gsap.timeline({ paused: true, repeat: -1, defaults: { duration: 0.4, ease: 'power2.out' } });
 
   const pose = (who, angles, time, duration = 0.4, ease = 'power2.out') => {
     for (const [key, value] of Object.entries(angles)) {
@@ -128,9 +127,9 @@ function tell() {
   show(jarCoin, work + 0.96);
 
   const typing = work + 0.6;
-  tl.to(me.joints.fF, { rotation: '+=12', duration: 0.07, repeat: 45, yoyo: true, ease: 'none' }, typing)
-    .to(me.joints.fB, { rotation: '-=12', duration: 0.08, repeat: 39, yoyo: true, ease: 'none' }, typing)
-    .to(you.joints.fF, { rotation: '+=34', duration: 0.24, repeat: 7, yoyo: true, ease: 'sine.inOut' }, work + 0.6);
+  tl.to(me.joints.fF, { rotation: '+=12', duration: 0.07, repeat: 69, yoyo: true, ease: 'none' }, typing)
+    .to(me.joints.fB, { rotation: '-=12', duration: 0.08, repeat: 61, yoyo: true, ease: 'none' }, typing)
+    .to(you.joints.fF, { rotation: '+=34', duration: 0.24, repeat: 15, yoyo: true, ease: 'sine.inOut' }, work + 0.6);
 
   const laptop = { x: (meX + 120 - stackX) / stackScale - 46, y: -190 };
   boxes.forEach((box, i) => {
@@ -140,37 +139,36 @@ function tell() {
     arc(box, laptop, homes[i], Math.min(laptop.y, homes[i].y) - 70, time, 0.55);
   });
 
+  // Reset: you head off, the boxes go out, and I wait for the next coin
+  const leave = 10.7;
+  tl.addLabel('leave', leave);
+  // The same steps mirrored. The front arm adds a full turn so it swings down, not over the head.
+  const mirror = (step) => Object.fromEntries(Object.entries(step).map(([k, v]) => [k, k === 'y' ? v : k === 'aF' ? 360 - v : -v]));
+  tl.to(you.face, { x: -7, duration: 0.2 }, 'leave')
+    .to(you.root, { x: -190, duration: 1.25, ease: 'none' }, leave + 0.1)
+    .to(you.root, { opacity: 0, duration: 0.25 }, leave + 1.1);
+  [STEP_A, STEP_B, STEP_A, STEP_B].forEach((step, i) => pose(you, mirror(step), leave + 0.1 + i * 0.3, 0.29, 'sine.inOut'));
+  [...boxes].reverse().forEach((box, i) => {
+    tl.to(box, { x: '+=140', opacity: 0, duration: 0.4, ease: 'power2.in' }, leave + 0.2 + i * 0.12);
+  });
+  tl.to(jarCoin, { opacity: 0, duration: 0.3 }, leave + 0.8);
+  pose(me, SLUMP, leave + 0.9, 0.5, 'power2.inOut');
+  hide(me.smile, leave + 1.1);
+  show(me.flat, leave + 1.1);
+
   return tl;
 }
 
 if (window.gsap) {
-  let told = false;
   gsap.matchMedia().add(
     { motion: '(prefers-reduced-motion: no-preference)', phone: '(max-width: 40rem)' },
     ({ conditions }) => {
       if (!conditions.motion) return undefined;
       const tl = tell();
-      if (told) tl.progress(1); // crossing the phone width should not replay the story
-      const label = () => { toggle.textContent = tl.progress() === 1 ? 'Play again' : tl.paused() ? 'Play' : 'Pause'; };
-      const press = () => {
-        if (tl.progress() === 1) tl.restart();
-        else tl.paused(!tl.paused());
-        label();
-      };
-      tl.eventCallback('onComplete', () => { told = true; label(); });
-      toggle.addEventListener('click', press);
-
-      // Wait until the scene is on screen, so phones do not miss the start.
-      const seen = new IntersectionObserver(([entry]) => {
-        if (!entry.isIntersecting) return;
-        seen.disconnect();
-        if (!told) tl.play();
-        label();
-      }, { threshold: 0.4 });
+      // Only run while the scene is on screen.
+      const seen = new IntersectionObserver((entries) => tl.paused(!entries.at(-1).isIntersecting), { threshold: 0.4 });
       seen.observe(scene);
-      label();
-
-      return () => { seen.disconnect(); toggle.removeEventListener('click', press); };
+      return () => seen.disconnect();
     },
   );
 }

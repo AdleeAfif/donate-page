@@ -41,8 +41,6 @@ body { background: var(--grain), var(--color-paper); font-weight: 500; }
 
 .scene { position: relative; align-self: end; }
 .scene svg { width: 100%; height: auto; overflow: visible; }
-.scene__toggle { position: absolute; left: 0; bottom: var(--space-xs); min-height: 44px; min-width: 7.5rem; }
-html:not(.js) .scene__toggle { display: none; }
 
 /* Where things stand, in drawing units. scene.js reads the same values. */
 .scene { --you-x: 250px; --me-x: 690px; --stack-x: 926px; --stack-scale: 1; --ship-x: 1022px; --label: 16px; }
@@ -85,18 +83,15 @@ html:not(.js) .scene__toggle { display: none; }
 @media (max-width: 60rem) {
   .hero { grid-template-rows: auto 1fr; row-gap: var(--space-lg); }
   .scene { --label: 22px; }
-  .scene__toggle { left: auto; right: 0; top: 0; bottom: auto; }
 }
 /* Phones: everyone steps closer together and the frame crops in on them */
 @media (max-width: 40rem) {
   .scene { --you-x: 74px; --me-x: 336px; --stack-x: 556px; --stack-scale: 0.8; --ship-x: 633px; --label: 30px; margin-inline: calc(-1 * var(--gutter)); aspect-ratio: 720 / 420; overflow: clip; }
   .scene svg { position: absolute; left: 0; bottom: 0; width: calc(100% * 1120 / 720); }
-  .scene__toggle { right: var(--gutter); }
   .hero__text { justify-self: stretch; }
   .hero__actions { flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
-  .scene__toggle { display: none; }
 }
