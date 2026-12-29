@@ -21,7 +21,7 @@ const WORK = { x: 0, y: 41, lean: 6, head: 0, tB: -80, sB: 84, tF: -88, sF: 88, 
 const SLUMP = { ...WORK, lean: 12, head: 12, aB: -36, aF: -46 };
 const CATCH = { x: -70, y: 0, lean: 0, head: -6, tB: 8, sB: 0, tF: -8, sF: 0, aB: 130, fB: 10, aF: -20, fF: -16 };
 const CROUCH = { y: 22, head: 0, tB: 38, sB: -76, tF: -38, sF: 76, aB: 60, fB: 20, aF: -60, fF: -20 };
-const JUMP = { y: -62, tB: 26, sB: -34, tF: -26, sF: 34, aB: 122, fB: 36, aF: -122, fF: -36 };
+const JUMP = { y: -44, tB: 26, sB: -34, tF: -26, sF: 34, aB: 122, fB: 36, aF: -122, fF: -36 };
 
 function figure(selector) {
   const el = scene.querySelector(selector);
@@ -96,7 +96,7 @@ function tell() {
   show(coin, released);
   pose(you, FOLLOW, released, 0.14, 'none');
   pose(you, WATCH, released + 0.2, 0.4);
-  arc(coin, handAt(youX, { ...STAND, ...RELEASE }, 'F'), handAt(meX, CATCH, 'B'), 110, released, caught - released);
+  arc(coin, handAt(youX, { ...STAND, ...RELEASE }, 'F'), handAt(meX, CATCH, 'B'), 170, released, caught - released);
 
   // Act 2: I look up, catch it and jump
   tl.addLabel('happy', 2.3);

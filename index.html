@@ -22,7 +22,10 @@
 
 <header class="nav container">
   <a class="nav__name" href="./" aria-label="Adlee Afif, home">Adlee Afif</a>
-  <a class="nav__link" href="https://adlee.my">adlee.my</a>
+  <nav class="nav__links" aria-label="Elsewhere">
+    <a href="https://github.com/AdleeAfif">GitHub</a>
+    <a href="https://adlee.my">adlee.my</a>
+  </nav>
 </header>
 
 <main id="main">
@@ -32,13 +35,15 @@
       <p class="lead">I’m Adlee, an engineer. Your support keeps my side projects going.</p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="https://ko-fi.com/adleeafif">Support on Ko-fi</a>
-        <a class="btn" href="#ways">See all ways</a>
+        <a class="btn" href="https://github.com/sponsors/AdleeAfif">GitHub Sponsors</a>
+        <!-- Without JavaScript this simply opens the image -->
+        <a class="btn" id="qr-open" href="assets/duitnow-qr.png" aria-haspopup="dialog">DuitNow QR</a>
       </div>
     </div>
 
     <div class="scene">
       <svg viewBox="0 0 1120 500" role="img" aria-label="A stickman throws a coin to Adlee. Adlee catches it, jumps for joy, then gets back to work and ships a stack of boxes.">
-        <rect class="ground" x="-1500" y="450" width="4200" height="60"/>
+        <rect class="ground" x="-1500" y="450" width="4200" height="200"/>
         <path class="line" d="M-1500 450H2700"/>
 
         <g class="place place--stack">
@@ -110,32 +115,11 @@
     </div>
   </section>
 
-  <section class="ways" id="ways" aria-labelledby="ways-title">
-    <div class="container ways__grid">
-      <h2 id="ways-title">Pick what’s easiest</h2>
-      <ul class="rows">
-        <li>
-          <div><h3>Ko-fi</h3><p>Card or PayPal, from anywhere</p></div>
-          <a class="btn" href="https://ko-fi.com/adleeafif">Open Ko-fi</a>
-        </li>
-        <li>
-          <div><h3>GitHub Sponsors</h3><p>One-time or monthly, with your GitHub account</p></div>
-          <a class="btn" href="https://github.com/sponsors/AdleeAfif">Open Sponsors</a>
-        </li>
-        <li>
-          <div><h3>DuitNow QR</h3><p>For Malaysian banks and e-wallets</p></div>
-          <!-- Without JavaScript this simply opens the image -->
-          <a class="btn" id="qr-open" href="assets/duitnow-qr.png" aria-haspopup="dialog">Show QR</a>
-        </li>
-      </ul>
-    </div>
-  </section>
-
   <dialog class="qr" id="qr" aria-labelledby="qr-title">
     <div class="qr__body">
       <h2 id="qr-title">DuitNow QR</h2>
       <img src="assets/duitnow-qr.png" width="446" height="498" loading="lazy" alt="DuitNow QR code for Adlee Afif">
-      <p>On your phone, save it and open it from your bank app.</p>
+      <p>For Malaysian banks and e-wallets. On your phone, save it and open it from your bank app.</p>
       <div class="qr__actions">
         <a class="btn" href="assets/duitnow-qr.png" download="adlee-duitnow-qr.png">Save QR</a>
         <button class="btn" type="button" id="qr-close">Close</button>
@@ -152,11 +136,5 @@
   </script>
 </main>
 
-<footer class="foot">
-  <div class="container foot__row">
-    <p>Thank you, whichever way you choose.</p>
-    <a href="https://github.com/AdleeAfif">See my work on GitHub</a>
-  </div>
-</footer>
 </body>
 </html>
