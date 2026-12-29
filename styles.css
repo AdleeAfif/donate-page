@@ -1,0 +1,103 @@
+/* Hallmark · shape: Letter · genre: playful · theme: Hum (by request) · job: support · draw: manual, from the approved plan
+ * hero: stage · nav: edge-aligned, a name and one link · footer: one closing line · imagery: none · signature: a stickman catches your coin and gets back to work
+ * axes: light/rounded-sans/chromatic-yellow · posture: full-palette · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: R, the scene wanted props; kept only the desk, the jar and the boxes the story needs */
+/* Hallmark · waive 80 · the stickmen are the brief, the user asked for a stickman animation · the drawn scene is the page's whole idea */
+/* Hallmark · answered F4 · Hum's plain card-stock button is the quiet secondary, only the yellow one is the primary */
+/* Hallmark · dismissed 77 · the approved plan is two screens and a footer, donating is the page's only job */
+@import url("./tokens.css");
+@import url("./base.css");
+
+:root {
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .18 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+body { background: var(--grain), var(--color-paper); font-weight: 500; }
+
+.skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
+.skip:focus-visible { top: var(--space-md); }
+
+/* Controls: card stock that presses down */
+.btn { --edge: 5px; display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 var(--space-lg); border: 0; border-radius: var(--radius-stock); background: var(--grain), var(--color-card); color: var(--color-ink); font-weight: 600; line-height: 1; white-space: nowrap; text-decoration: none; cursor: pointer; box-shadow: inset 0 0 0 1px var(--color-rule), 0 var(--edge) 0 0 var(--color-edge); transition: translate var(--dur-micro) var(--ease-snap), box-shadow var(--dur-micro) var(--ease-snap); }
+.btn--primary { background: var(--grain), var(--color-accent); color: var(--color-accent-ink); box-shadow: 0 var(--edge) 0 0 var(--color-accent-deep); }
+.btn:hover { --edge: 7px; translate: 0 -2px; }
+.btn:active { --edge: 1px; translate: 0 4px; }
+.btn:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 3px; }
+.btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.nav { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.nav__name { font-size: var(--text-lg); font-weight: 600; text-decoration: none; }
+.nav__link { color: var(--color-accent-2); }
+
+/* Hero: the words and the scene share one cell, the scene stands on the next section */
+.hero { display: grid; min-height: calc(100svh - 72px); }
+.hero > * { grid-area: 1 / 1; min-width: 0; }
+.hero__text { position: relative; z-index: var(--z-base); align-self: start; justify-self: start; padding-top: clamp(var(--space-lg), 4svh, var(--space-2xl)); }
+.hero .lead { margin-top: var(--space-md); max-width: 36ch; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-lg); }
+
+.scene { position: relative; align-self: end; }
+.scene svg { width: 100%; height: auto; overflow: visible; }
+.scene__toggle { position: absolute; left: 0; bottom: calc(-1 * var(--space-sm)); min-height: 44px; min-width: 7.5rem; }
+html:not(.js) .scene__toggle { display: none; }
+
+/* Where things stand, in drawing units. scene.js reads the same values. */
+.scene { --you-x: 250px; --me-x: 690px; --stack-x: 926px; --stack-scale: 1; --ship-x: 1022px; --label: 16px; }
+.place { transform: translate(var(--x), 450px); }
+.place--you { --x: var(--you-x); }
+.place--me { --x: var(--me-x); }
+.place--shipped { --x: var(--ship-x); }
+.place--stack { transform: translate(var(--stack-x), 450px) scale(var(--stack-scale)); }
+
+.line { fill: none; stroke: var(--color-ink); stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.line--thin { stroke-width: 5; }
+.ground { fill: var(--color-paper-2); }
+.head { fill: var(--color-card); stroke: var(--color-ink); stroke-width: 7; }
+.dot, .pad { fill: var(--color-ink); }
+.mouth { fill: none; stroke: var(--color-ink); stroke-width: 4; stroke-linecap: round; }
+.coin { fill: var(--color-accent); stroke: var(--color-ink); stroke-width: 5; }
+.box rect { fill: var(--color-sand); stroke: var(--color-ink); stroke-width: 6; }
+.box path { fill: none; stroke: var(--color-ink); stroke-width: 6; }
+.labels text { fill: var(--color-ink-2); font-size: var(--label); text-anchor: middle; }
+
+/* Ways to give */
+.ways { background: var(--color-paper-2); padding-block: var(--section-gap-s); }
+.ways__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: center; }
+.rows { margin: var(--space-2xl) 0 0; padding: 0; list-style: none; }
+.rows li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); padding-block: var(--space-xl); border-top: 1px solid var(--color-edge); }
+.rows p, .qr p { margin-top: var(--space-2xs); color: var(--color-muted); }
+
+.qr { margin: 0; padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-card); box-shadow: var(--shadow-card); }
+.qr img { width: 100%; max-width: 26rem; margin-inline: auto; border-radius: var(--radius-stock); }
+.qr figcaption { margin-top: var(--space-lg); }
+.qr .btn { margin-top: var(--space-lg); }
+
+.foot { padding-block: var(--space-xl); }
+.foot__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-xl); }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--color-accent-2); }
+
+@media (max-width: 60rem) {
+  .hero { min-height: 0; grid-template-rows: auto auto; row-gap: var(--space-xl); }
+  .hero > * { grid-area: auto; }
+  .scene { --label: 22px; }
+  .scene__toggle { left: auto; right: 0; top: 0; bottom: auto; }
+  .ways__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
+  .qr { width: 100%; max-width: 30rem; }
+}
+
+/* Phones: everyone steps closer together and the frame crops in on them */
+@media (max-width: 40rem) {
+  .scene { --you-x: 74px; --me-x: 336px; --stack-x: 556px; --stack-scale: 0.8; --ship-x: 633px; --label: 30px; margin-inline: calc(-1 * var(--gutter)); aspect-ratio: 720 / 420; overflow: clip; }
+  .scene svg { position: absolute; left: 0; bottom: 0; width: calc(100% * 1120 / 720); }
+  .scene__toggle { right: var(--gutter); }
+  .rows { margin-top: var(--space-xl); }
+  .rows li { flex-direction: column; align-items: stretch; padding-block: var(--space-lg); }
+  .qr { padding: var(--space-lg); }
+  .qr .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn { transition: none; }
+  .scene__toggle { display: none; }
+}
