@@ -63,20 +63,21 @@ html:not(.js) .scene__toggle { display: none; }
 
 /* Ways to give */
 .ways { background: var(--color-paper-2); padding-block: var(--section-gap-s); }
-.ways__grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--space-3xl); align-items: center; }
-.rows { margin: var(--space-2xl) 0 0; padding: 0; list-style: none; }
+.ways__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-2xl); align-items: start; }
+.rows { margin: 0; padding: 0; list-style: none; }
 .rows li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); padding-block: var(--space-xl); border-top: 1px solid var(--color-edge); }
-.rows p, .qr p { margin-top: var(--space-2xs); color: var(--color-muted); }
+.rows li:first-child { padding-top: 0; border-top: 0; }
+.rows .btn { min-width: 10.5rem; }
+.rows p { margin-top: var(--space-2xs); color: var(--color-muted); }
 
-.qr { margin: 0; padding: var(--space-xl); border-radius: var(--radius-card); background: var(--color-card); box-shadow: var(--shadow-card); }
-.qr__frame { display: grid; border-radius: var(--radius-stock); overflow: clip; }
-.qr__frame > * { grid-area: 1 / 1; }
-.qr__frame img { width: 100%; transition: filter var(--dur-short) var(--ease-out); }
-.js .qr__frame:has(.qr__show:not([hidden])) img { filter: blur(14px); }
-.qr__show { position: relative; z-index: var(--z-base); place-self: center; }
-html:not(.js) .qr__show { display: none; }
-.qr figcaption { margin-top: var(--space-lg); }
-.qr figcaption .btn { margin-top: var(--space-lg); }
+/* The QR popup. Padding sits on the body so a click on the dialog itself is a click outside. */
+.qr { width: min(100% - 2 * var(--space-md), 25rem); max-height: calc(100dvh - 2 * var(--space-md)); padding: 0; border: 0; border-radius: var(--radius-card); background: var(--color-card); color: var(--color-ink); box-shadow: var(--shadow-card); overscroll-behavior: contain; }
+.qr::backdrop { background: color-mix(in oklab, var(--color-ink) 60%, transparent); }
+.qr__body { padding: var(--space-lg); }
+.qr h2 { font-size: var(--text-title); }
+.qr img { width: auto; max-width: 100%; max-height: 56dvh; margin: var(--space-md) auto; border-radius: var(--radius-stock); }
+.qr p { color: var(--color-muted); }
+.qr__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm); margin-top: var(--space-lg); padding-bottom: var(--space-2xs); }
 
 .foot { padding-block: var(--space-xl); }
 .foot__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-md) var(--space-xl); }
@@ -87,8 +88,7 @@ html:not(.js) .qr__show { display: none; }
   .hero > * { grid-area: auto; }
   .scene { --label: 22px; }
   .scene__toggle { left: auto; right: 0; top: 0; bottom: auto; }
-  .ways__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xl); }
-  .qr { width: 100%; max-width: 30rem; }
+  .ways__grid { grid-template-columns: minmax(0, 1fr); gap: var(--space-xl); }
 }
 
 /* Phones: everyone steps closer together and the frame crops in on them */
@@ -96,10 +96,7 @@ html:not(.js) .qr__show { display: none; }
   .scene { --you-x: 74px; --me-x: 336px; --stack-x: 556px; --stack-scale: 0.8; --ship-x: 633px; --label: 30px; margin-inline: calc(-1 * var(--gutter)); aspect-ratio: 720 / 420; overflow: clip; }
   .scene svg { position: absolute; left: 0; bottom: 0; width: calc(100% * 1120 / 720); }
   .scene__toggle { right: var(--gutter); }
-  .rows { margin-top: var(--space-xl); }
   .rows li { flex-direction: column; align-items: stretch; padding-block: var(--space-lg); }
-  .qr { padding: var(--space-lg); }
-  .qr figcaption .btn { width: 100%; }
 }
 
 @media (prefers-reduced-motion: reduce) {

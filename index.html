@@ -112,39 +112,44 @@
 
   <section class="ways" id="ways" aria-labelledby="ways-title">
     <div class="container ways__grid">
-      <div class="ways__online">
-        <h2 id="ways-title">Pick what’s easiest</h2>
-        <ul class="rows">
-          <li>
-            <div><h3>Ko-fi</h3><p>Card or PayPal, from anywhere</p></div>
-            <a class="btn" href="https://ko-fi.com/adleeafif">Open Ko-fi</a>
-          </li>
-          <li>
-            <div><h3>GitHub Sponsors</h3><p>One-time or monthly, with your GitHub account</p></div>
-            <a class="btn" href="https://github.com/sponsors/AdleeAfif">Open Sponsors</a>
-          </li>
-        </ul>
-      </div>
-
-      <figure class="qr">
-        <div class="qr__frame">
-          <img src="assets/duitnow-qr.png" width="446" height="498" alt="DuitNow QR code for Adlee Afif" tabindex="-1">
-          <button class="btn qr__show" type="button">Show QR</button>
-        </div>
-        <script>
-          document.querySelector('.qr__show').addEventListener('click', ({ currentTarget }) => {
-            currentTarget.hidden = true;
-            currentTarget.previousElementSibling.focus({ preventScroll: true });
-          });
-        </script>
-        <figcaption>
-          <h3>DuitNow QR</h3>
-          <p>For Malaysian banks and e-wallets. On your phone, save it and open it from your bank app.</p>
-          <a class="btn" href="assets/duitnow-qr.png" download="adlee-duitnow-qr.png">Save QR</a>
-        </figcaption>
-      </figure>
+      <h2 id="ways-title">Pick what’s easiest</h2>
+      <ul class="rows">
+        <li>
+          <div><h3>Ko-fi</h3><p>Card or PayPal, from anywhere</p></div>
+          <a class="btn" href="https://ko-fi.com/adleeafif">Open Ko-fi</a>
+        </li>
+        <li>
+          <div><h3>GitHub Sponsors</h3><p>One-time or monthly, with your GitHub account</p></div>
+          <a class="btn" href="https://github.com/sponsors/AdleeAfif">Open Sponsors</a>
+        </li>
+        <li>
+          <div><h3>DuitNow QR</h3><p>For Malaysian banks and e-wallets</p></div>
+          <!-- Without JavaScript this simply opens the image -->
+          <a class="btn" id="qr-open" href="assets/duitnow-qr.png" aria-haspopup="dialog">Show QR</a>
+        </li>
+      </ul>
     </div>
   </section>
+
+  <dialog class="qr" id="qr" aria-labelledby="qr-title">
+    <div class="qr__body">
+      <h2 id="qr-title">DuitNow QR</h2>
+      <img src="assets/duitnow-qr.png" width="446" height="498" loading="lazy" alt="DuitNow QR code for Adlee Afif">
+      <p>On your phone, save it and open it from your bank app.</p>
+      <div class="qr__actions">
+        <a class="btn" href="assets/duitnow-qr.png" download="adlee-duitnow-qr.png">Save QR</a>
+        <button class="btn" type="button" id="qr-close">Close</button>
+      </div>
+    </div>
+  </dialog>
+  <script>
+    {
+      const qr = document.getElementById('qr');
+      document.getElementById('qr-open').addEventListener('click', (e) => { e.preventDefault(); qr.showModal(); });
+      document.getElementById('qr-close').addEventListener('click', () => qr.close());
+      qr.addEventListener('click', (e) => { if (e.target === qr) qr.close(); }); // a click outside the card
+    }
+  </script>
 </main>
 
 <footer class="foot">
